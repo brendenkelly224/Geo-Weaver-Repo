@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Geo Weaver — the daily geography web</title>
+  <meta name="description" content="A daily geography game. Answer questions with countries and your spider weaves a web across the globe. How big can your web get?" />
+  <meta property="og:title" content="Geo Weaver" />
+  <meta property="og:description" content="Name the country. Weave the web. One puzzle a day." />
+  <meta name="theme-color" content="#0b1026" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="globe" aria-label="Globe showing your web"></canvas>
+
+  <header class="topbar">
+    <button id="btn-help" class="icon-btn" aria-label="How to play" title="How to play">?</button>
+    <div class="brand">
+      <h1>GEO<span>WEAVER</span></h1>
+      <div id="puzzle-no" class="sub"></div>
+    </div>
+    <div class="top-right">
+      <button id="btn-retro" class="icon-btn" aria-label="Toggle retro pixels" title="Toggle retro pixels">▦</button>
+      <button id="btn-board" class="icon-btn" aria-label="Leaderboard" title="Leaderboard">★</button>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="stat"><b id="hud-count">0</b><span>countries</span></div>
+    <div class="stat"><b id="hud-km">0</b><span>km of silk</span></div>
+    <div class="stat"><div id="hud-lives" class="lives"></div><span>lives</span></div>
+  </div>
+
+  <main class="panel" id="panel">
+    <div id="play-view">
+      <div class="q-meta"><span id="q-num"></span><span id="q-tier" class="tier"></span></div>
+      <p id="q-text" class="q-text">Loading the globe…</p>
+      <form id="guess-form" autocomplete="off">
+        <div class="input-wrap">
+          <input id="guess" type="text" placeholder="Type a country…" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" disabled />
+          <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+        </div>
+        <button type="submit" id="btn-weave" class="btn primary" disabled>WEAVE</button>
+      </form>
+      <div id="next-row" class="next-row" hidden>
+        <div id="reveal-answers" class="reveal-answers"></div>
+        <button type="button" id="btn-next" class="btn primary btn-next">NEXT ▸<i class="timer"></i></button>
+      </div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </div>
+    <div id="over-view" hidden>
+      <div class="over-title" id="over-title">WEB SNAPPED!</div>
+      <p class="over-q" id="over-q"></p>
+      <p class="over-a" id="over-a"></p>
+      <button class="btn primary" id="btn-results">SEE RESULTS</button>
+    </div>
+  </main>
+
+  <!-- How to play -->
+  <div class="modal" id="modal-help" hidden>
+    <div class="card">
+      <button class="close" data-close aria-label="Close">×</button>
+      <h2>HOW TO PLAY</h2>
+      <ol class="rules">
+        <li>Each question has <b>one or more</b> countries as correct answers. Type one.</li>
+        <li>Get it right and your spider <b>crawls across the globe</b> to that country, spinning silk behind it.</li>
+        <li>Questions start easy and get <b>harder</b> as your web grows.</li>
+        <li>You have <b>3 lives</b>. A wrong answer costs one: we show you the correct answers and move on to the next question. Lose all three and the <b>web snaps</b>.</li>
+        <li>Rank by <b>countries woven</b>. Ties go to the <b>longest web</b>, so picking far-apart countries pays off.</li>
+      </ol>
+      <p class="tiny">Not sure how to spell it? Typos and the suggestion list are fine. Inputs that aren't a country never count against you.</p>
+      <p class="tiny">There's a new web every day at midnight, your local time.</p>
+      <button class="btn primary" data-close>LET'S WEAVE</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="modal" id="modal-results" hidden>
+    <div class="card wide">
+      <button class="close" data-close aria-label="Close">×</button>
+      <h2 id="res-title">TODAY'S WEB</h2>
+      <div class="big-stats">
+        <div><b id="res-count">0</b><span>countries</span></div>
+        <div><b id="res-km">0</b><span>km of silk</span></div>
+        <div><b id="res-tier">—</b><span>rank reached</span></div>
+      </div>
+      <pre class="share-preview" id="share-preview"></pre>
+      <button class="btn primary" id="btn-share">SHARE</button>
+
+      <div class="board-block">
+        <h3>DAILY LEADERBOARD</h3>
+        <form id="name-form" class="name-form">
+          <input id="name-input" maxlength="16" placeholder="Your weaver name" aria-label="Your name" />
+          <button class="btn" type="submit">POST SCORE</button>
+        </form>
+        <div id="res-rank" class="rank-line"></div>
+        <ol class="board" id="res-board"></ol>
+      </div>
+
+      <div class="review-block">
+        <h3>TODAY'S QUESTIONS</h3>
+        <ol class="review" id="res-review"></ol>
+      </div>
+
+      <div class="mini-stats">
+        <div><b id="st-played">0</b><span>played</span></div>
+        <div><b id="st-best">0</b><span>best</span></div>
+        <div><b id="st-streak">0</b><span>day streak</span></div>
+      </div>
+      <p class="next">NEXT WEB IN <b id="countdown">--:--:--</b></p>
+    </div>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="modal" id="modal-board" hidden>
+    <div class="card">
+      <button class="close" data-close aria-label="Close">×</button>
+      <h2>TOP WEAVERS</h2>
+      <div class="sub center" id="board-date"></div>
+      <div id="board-rank" class="rank-line"></div>
+      <ol class="board" id="board-list"></ol>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="shared/countries.js"></script>
+  <script src="shared/questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: geo-weaver
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: PORT
+        value: "10000"
+    disk:
+      name: scores
+      mountPath: /data
+      sizeGB: 1
