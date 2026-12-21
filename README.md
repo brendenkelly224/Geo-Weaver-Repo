@@ -28,7 +28,7 @@ Dev-only helpers (they work only on `localhost`):
 | Page and UI | `public/index.html`, `public/styles.css` |
 | Globe, spider, web animation, game flow | `public/game.js` (d3-geo orthographic projection on canvas, Natural Earth 1:50m countries) |
 | Countries, aliases, typo-tolerant matching, distances | `public/shared/countries.js` |
-| Question bank (652 questions in 6 tiers, plus region groups) and daily puzzle generator | `public/shared/questions.js` |
+| Question bank (552 questions in 6 tiers, plus region groups) and daily puzzle generator | `public/shared/questions.js` |
 | Static server and leaderboard API | `server.py` |
 
 - **One puzzle a day.** The puzzle is seeded from the player's local date. Each day draws
