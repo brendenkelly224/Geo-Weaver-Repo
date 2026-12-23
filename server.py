@@ -74,15 +74,19 @@ def _load_questions():
             if m:
                 q, a = json.loads(m.group(1))
                 current.append((q, a.split()))
-    counts = [int(x) for x in re.search(r"TIER_COUNTS\s*=\s*\[([^\]]+)\]", src).group(1).split(",")]
+    def ints(name):
+        return [int(x) for x in re.search(name + r"\s*=\s*\[([^\]]+)\]", src).group(1).split(",")]
+
+    counts, open_counts = ints("TIER_COUNTS"), ints("OPEN_COUNTS")
+    open_min = int(re.search(r"OPEN_MIN\s*=\s*(\d+)", src).group(1))
     launch = re.search(r'LAUNCH\s*=\s*"([\d-]+)"', src).group(1)
     block = re.search(r"const GROUPS = \{(.*?)\};", src, re.S).group(1)
     groups = {k: v.split() for k, v in re.findall(r'^\s*([A-Z]+):\s*"([A-Z ]+)",?\s*$', block, re.M)}
-    return tiers, counts, launch, groups
+    return tiers, counts, open_counts, open_min, launch, groups
 
 
 COUNTRIES = _load_countries()
-TIERS, TIER_COUNTS, LAUNCH, GROUPS = _load_questions()
+TIERS, TIER_COUNTS, OPEN_COUNTS, OPEN_MIN, LAUNCH, GROUPS = _load_questions()
 
 
 def expand(answers):
@@ -136,8 +140,19 @@ def daily_puzzle(date):
         rnd = _mulberry32(_hash("geo-weaver:" + date))
         out = []
         for t, pool in enumerate(TIERS):
-            for q, answers in _shuffle(pool, rnd)[: TIER_COUNTS[t]]:
-                out.append({"q": q, "answers": expand(answers), "tier": t})
+            items = [{"q": q, "answers": expand(a), "tier": t} for q, a in _shuffle(pool, rnd)]
+            want = TIER_COUNTS[t]
+            quota = {True: OPEN_COUNTS[t], False: want - OPEN_COUNTS[t]}
+            picked = set()
+            for i, it in enumerate(items):
+                kind = len(it["answers"]) >= OPEN_MIN
+                if quota[kind] > 0:
+                    quota[kind] -= 1
+                    picked.add(i)
+            for i in range(len(items)):
+                if len(picked) < want:
+                    picked.add(i)
+            out.extend(it for i, it in enumerate(items) if i in picked)
         _puzzle_cache[date] = out
         if len(_puzzle_cache) > 20:
             _puzzle_cache.pop(next(iter(_puzzle_cache)))

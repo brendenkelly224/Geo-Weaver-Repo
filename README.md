@@ -27,13 +27,18 @@ Dev-only helpers (they work only on `localhost`):
 |---|---|
 | Page and UI | `public/index.html`, `public/styles.css` |
 | Globe, spider, web animation, game flow | `public/game.js` (d3-geo orthographic projection on canvas, Natural Earth 1:50m countries) |
-| Countries, aliases, typo-tolerant matching, distances | `public/shared/countries.js` |
-| Question bank (552 questions in 6 tiers, plus region groups) and daily puzzle generator | `public/shared/questions.js` |
+| Countries, aliases, exact-name matching, "Did you mean…?" spelling suggestions, distances | `public/shared/countries.js` |
+| Question bank (752 questions in 6 tiers, plus region groups) and daily puzzle generator | `public/shared/questions.js` |
 | Static server and leaderboard API | `server.py` |
 
-- **One puzzle a day.** The puzzle is seeded from the player's local date. Each day draws
-  2 Hatchling (wide open, like "Name any country in Europe"), 4 Spiderling, 6 Spinner, 7 Weaver,
-  7 Orb Weaver and 10 Grand Weaver questions, in that order, so they get harder as you go. Progress is saved in `localStorage`, so you can't replay the day.
+- **One puzzle a day, 30 questions.** The puzzle is seeded from the player's local date. Each day draws
+  3 Hatchling (wide open, like "Name any country in Europe"), 5 Spiderling, 5 Spinner, 6 Weaver,
+  6 Orb Weaver and 5 Grand Weaver questions, in that order, so they get harder as you go.
+  `OPEN_COUNTS` guarantees that 25 of the 30 are open-ended (3+ accepted countries), so choosing
+  far-apart answers to grow the web really matters. Progress is saved in `localStorage`, so you can't replay the day.
+- **Spelling.** There is no autocomplete. Only an exact country name or alias counts. If a guess
+  isn't recognised but is close to a real name, the game offers "Did you mean …?" (it never looks
+  at the question, so it can't leak answers) and an unrecognised guess never costs a life.
 - **Leaderboard you can't spoof easily.** `POST /api/score` sends every guess the player
   made, in order. The server rebuilds that day's puzzle from the same `questions.js` file the
   browser uses and replays the guesses (one per question) with the three-lives rule. It also computes the distance itself. Each browser gets one post per

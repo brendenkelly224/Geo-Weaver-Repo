@@ -123,12 +123,11 @@ button { font: inherit; color: inherit; }
 }
 #guess:focus, .name-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 207, 90, .25); }
 #guess:disabled { opacity: .55; }
-.suggest {
-  position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); margin: 0; padding: 0; list-style: none;
-  background: #070b1f; border: 3px solid var(--ink); box-shadow: var(--shadow); max-height: 240px; overflow: auto; z-index: 10;
+.fix-btn {
+  font: inherit; font-size: 22px; color: #1a1030; background: var(--gold); border: 2px solid var(--ink);
+  padding: 0 8px; cursor: pointer; box-shadow: 2px 2px 0 #000;
 }
-.suggest li { padding: 4px 12px; cursor: pointer; font-size: 24px; }
-.suggest li.active, .suggest li:hover { background: var(--gold); color: #1a1030; }
+.fix-btn:hover { filter: brightness(1.15); }
 .btn {
   font-family: var(--pix); font-size: 13px; padding: 12px 16px; border: 3px solid var(--ink);
   background: var(--bg2); cursor: pointer; box-shadow: var(--shadow); transition: transform .08s, box-shadow .08s;

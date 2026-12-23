@@ -239,35 +239,47 @@
     return out;
   }
 
-  function lev(a, b) {
-    if (Math.abs(a.length - b.length) > 2) return 9;
+  // Edit distance where swapping two neighbouring letters ("Frnace") counts as one edit.
+  function editDistance(a, b) {
     const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
     for (let j = 1; j <= b.length; j++) d[0][j] = j;
     for (let i = 1; i <= a.length; i++)
-      for (let j = 1; j <= b.length; j++)
+      for (let j = 1; j <= b.length; j++) {
         d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1,
           d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
     return d[a.length][b.length];
   }
 
+  // Only an exact name or alias counts as an answer: no silent typo correction.
   // Returns {iso} | {ambiguous: message} | {unknown: true}
   function resolve(input) {
     const n = normalize(input);
     if (!n) return { unknown: true };
     if (AMBIGUOUS[n]) return { ambiguous: AMBIGUOUS[n] };
     if (LOOKUP[n]) return { iso: LOOKUP[n] };
-    if (n.length < 5) return { unknown: true };
-    // Typo tolerance, only when exactly one country name is close.
-    const tol = n.length >= 9 ? 2 : 1;
-    let best = null, bestD = 99, tie = false;
-    for (const key in LOOKUP) {
-      if (key.length < 5) continue;
-      const dist = lev(n, key);
-      if (dist < bestD) { bestD = dist; best = LOOKUP[key]; tie = false; }
-      else if (dist === bestD && LOOKUP[key] !== best) tie = true;
-    }
-    if (best && bestD <= tol && !tie) return { iso: best, fuzzy: true };
     return { unknown: true };
+  }
+
+  // Spelling help for an unrecognised input: the country (or two, if tied) whose name is
+  // semi-close to what was typed. Never looks at the question, so it can't give answers away.
+  function suggest(input) {
+    const n = normalize(input);
+    if (n.length < 3) return [];
+    const tol = n.length <= 4 ? 1 : n.length <= 7 ? 2 : 3;
+    const best = {}; // iso -> smallest distance
+    for (const key in LOOKUP) {
+      if (key.length < 4 || Math.abs(key.length - n.length) > tol) continue;
+      let dist = editDistance(n, key);
+      if (dist > tol) continue;
+      if (key[0] !== n[0]) dist += 0.5; // people rarely get the first letter wrong
+      const iso = LOOKUP[key];
+      if (best[iso] == null || dist < best[iso]) best[iso] = dist;
+    }
+    const ranked = Object.keys(best).sort((a, b) => best[a] - best[b]);
+    if (!ranked.length) return [];
+    return ranked.filter((iso) => best[iso] === best[ranked[0]]).slice(0, 2);
   }
 
   function distanceKm(a, b) {
@@ -280,7 +292,7 @@
     return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)));
   }
 
-  const api = { COUNTRIES, normalize, resolve, distanceKm, startsWith };
+  const api = { COUNTRIES, normalize, resolve, suggest, distanceKm, startsWith };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GW_COUNTRIES = api;
 })(typeof window !== "undefined" ? window : globalThis);

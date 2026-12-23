@@ -429,7 +429,7 @@
   // ───────────────────────── UI ─────────────────────────
   const el = {
     qNum: $("#q-num"), qTier: $("#q-tier"), qText: $("#q-text"), form: $("#guess-form"), input: $("#guess"),
-    suggest: $("#suggest"), weave: $("#btn-weave"), feedback: $("#feedback"), panel: $("#panel"),
+    weave: $("#btn-weave"), feedback: $("#feedback"), panel: $("#panel"),
     play: $("#play-view"), over: $("#over-view"), count: $("#hud-count"), km: $("#hud-km"),
     nextRow: $("#next-row"), next: $("#btn-next"),
   };
@@ -465,61 +465,43 @@
     el.input.value = ""; el.input.disabled = false; el.weave.disabled = false;
     feedback(q.answers.length > 1 ? `${q.answers.length} countries fit. Name any one.` : "Only one country fits.");
     if (animate) { el.panel.classList.remove("enter"); void el.panel.offsetWidth; el.panel.classList.add("enter"); }
-    hideSuggest();
     if (matchMedia("(pointer: fine)").matches) el.input.focus();
   }
 
-  // autocomplete
-  const NAMES = Object.values(C.COUNTRIES).map((c) => c.name).sort();
-  let sugIdx = -1, sugItems = [];
-  function hideSuggest() { el.suggest.hidden = true; sugIdx = -1; sugItems = []; }
-  function renderSuggest() {
-    const n = C.normalize(el.input.value);
-    if (n.length < 2) return hideSuggest();
-    const starts = NAMES.filter((x) => C.normalize(x).startsWith(n));
-    const has = NAMES.filter((x) => !starts.includes(x) && C.normalize(x).includes(" " + n));
-    sugItems = starts.concat(has).slice(0, 6);
-    if (!sugItems.length || (sugItems.length === 1 && C.normalize(sugItems[0]) === n)) return hideSuggest();
-    el.suggest.innerHTML = sugItems.map((x, i) => `<li role="option" data-i="${i}" class="${i === sugIdx ? "active" : ""}">${x}</li>`).join("");
-    el.suggest.hidden = false;
+  // No autocomplete while typing. Only after an unrecognised guess do we offer a spelling fix,
+  // and only when the guess is semi-close to a real country name.
+  function offerSpellingFix(raw) {
+    const fixes = C.suggest(raw);
+    if (!fixes.length) return false;
+    const btns = fixes.map((iso) => `<button type="button" class="fix-btn" data-name="${esc(nameOf(iso))}">${esc(nameOf(iso))}</button>`);
+    el.feedback.innerHTML = `Did you mean ${btns.join(" or ")}?`;
+    el.feedback.className = "feedback warn";
+    return true;
   }
-  el.input.addEventListener("input", () => { sugIdx = -1; renderSuggest(); });
-  el.input.addEventListener("keydown", (e) => {
-    if (el.suggest.hidden) return;
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      sugIdx = (sugIdx + (e.key === "ArrowDown" ? 1 : -1) + sugItems.length) % sugItems.length;
-      renderSuggest();
-    } else if (e.key === "Enter" && sugIdx >= 0) {
-      e.preventDefault(); pickSuggestion(sugItems[sugIdx]);
-    } else if (e.key === "Escape") hideSuggest();
-  });
-  el.suggest.addEventListener("pointerdown", (e) => {
-    const li = e.target.closest("li"); if (!li) return;
-    e.preventDefault(); pickSuggestion(sugItems[+li.dataset.i]);
-  });
-  // Picking a suggestion only fills the box. The player still presses WEAVE (or Enter) to answer.
-  function pickSuggestion(name) {
-    el.input.value = name; hideSuggest(); el.input.focus();
+  // Picking a fix only fills the box. The player still presses WEAVE (or Enter) to answer.
+  el.feedback.addEventListener("click", (e) => {
+    const b = e.target.closest(".fix-btn"); if (!b || busy) return;
+    el.input.value = b.dataset.name; el.input.focus();
     el.weave.classList.remove("nudge"); void el.weave.offsetWidth; el.weave.classList.add("nudge");
-  }
-  el.input.addEventListener("blur", () => setTimeout(hideSuggest, 120));
+  });
   el.form.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
 
   let busy = false;
   async function submit() {
     if (busy || state.status !== "playing") return;
     const raw = el.input.value.trim(); if (!raw) return;
-    hideSuggest();
     const r = C.resolve(raw);
     if (r.ambiguous) { feedback(r.ambiguous, "warn"); return; }
-    if (r.unknown) { feedback(`“${raw}” isn't a country we know. Try again.`, "warn"); shake(); return; }
+    if (r.unknown) {
+      if (!offerSpellingFix(raw)) feedback(`“${raw}” isn't a country we know. Try again.`, "warn");
+      shake(); return;
+    }
     const iso = r.iso, i = state.guesses.length, q = PUZZLE[i];
     busy = true; el.input.disabled = true; el.weave.disabled = true; lastInteract = performance.now();
     state.guesses.push(iso);
 
     if (q.answers.includes(iso)) {
-      feedback(`✓ ${nameOf(iso)}${r.fuzzy ? " (close enough!)" : ""}. Spinning silk…`, "good");
+      feedback(`✓ ${nameOf(iso)}. Spinning silk…`, "good");
       const prev = state.answers[state.answers.length - 1], prev2 = state.answers[state.answers.length - 2];
       state.answers.push(iso); save();
       if (!prev) await dropIn(iso); else await travel(prev, iso, prev2);

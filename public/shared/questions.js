@@ -42,6 +42,14 @@
       ["Name a country whose name starts with P.", "^P"],
       ["Name a country whose name starts with T.", "^T"],
       ["Name a country whose name starts with I.", "^I"],
+      ["Name a country whose name starts with E.", "^E"],
+      ["Name a country whose name starts with L.", "^L"],
+      ["Name a country whose name starts with R.", "^R"],
+      ["Name a country whose name starts with D.", "^D"],
+      ["Name a country whose name ends in “-ia”.", "ALB DZA ARM AUS AUT BOL BGR KHM COL HRV CZE EST ETH GMB GEO IND IDN LVA LBR LTU MYS MRT FSM MNG NAM NGA MKD ROU RUS SAU SRB SVK SVN SOM SYR TZA TUN ZMB LCA"],
+      ["Name a country in Oceania or Southeast Asia.", "@OCEANIA THA VNM LAO KHM MMR MYS SGP IDN PHL BRN TLS"],
+      ["Name a country where French is an official or working language.", "FRA BEL CHE LUX MCO CAN HTI SEN CIV MLI BFA NER TCD CMR CAF COG COD GAB GIN BEN TGO MDG COM DJI RWA BDI SYC VUT GNQ"],
+      ["Name a country with more than 50 million people.", "CHN IND USA IDN PAK NGA BRA BGD RUS ETH MEX JPN EGY PHL COD VNM IRN TUR DEU THA TZA GBR FRA ZAF ITA KEN MMR COL KOR"],
     ],
     // ───────────── Tier 1 · Spiderling (easy) ─────────────
     [
@@ -109,6 +117,21 @@
       ["Ottawa is the capital of which country?", "CAN"],
       ["Name a country whose flag has a Star of David.", "ISR"],
       ["Name a country whose flag has exactly 50 stars.", "USA"],
+      ["Name a country in the Middle East.", "SAU IRN IRQ SYR JOR LBN ISR PSE KWT QAT BHR ARE OMN YEM TUR EGY CYP"],
+      ["Name a country in Southeast Asia.", "THA VNM LAO KHM MMR MYS SGP IDN PHL BRN TLS"],
+      ["Name a country that has won the men's FIFA World Cup.", "BRA DEU ITA ARG FRA URY GBR ESP"],
+      ["Name a permanent member of the UN Security Council.", "USA GBR FRA RUS CHN"],
+      ["Name one of the three Baltic states.", "EST LVA LTU"],
+      ["Name a country that borders Mexico.", "USA GTM BLZ"],
+      ["Name a country that borders Italy.", "FRA CHE AUT SVN SMR VAT"],
+      ["Name a Benelux country.", "BEL NLD LUX"],
+      ["Name a country where German is an official language.", "DEU AUT CHE LIE LUX BEL"],
+      ["Name a country that borders Argentina.", "CHL BOL PRY BRA URY"],
+      ["Name a country in Central Asia (a “-stan” north of Afghanistan).", "KAZ UZB TKM KGZ TJK"],
+      ["Name a country that borders Spain.", "FRA PRT AND MAR GBR"],
+      ["Name a country with a coastline on the Caribbean Sea.", "MEX BLZ GTM HND NIC CRI PAN COL VEN CUB JAM HTI DOM TTO BRB GRD VCT LCA DMA ATG KNA FRA NLD USA"],
+      ["Name a country that borders Switzerland.", "DEU FRA ITA AUT LIE"],
+      ["Name a country that borders Belgium.", "FRA LUX DEU NLD"],
     ],
     // ───────────── Tier 2 · Spinner (medium) ─────────────
     [
@@ -219,6 +242,28 @@
       ["Havana is the capital of which country?", "CUB"],
       ["Bogotá is the capital of which country?", "COL"],
       ["Ulaanbaatar is the capital of which country?", "MNG"],
+      ["Name a country in the Balkans.", "ALB BIH BGR HRV XKX MNE MKD SRB SVN GRC ROU TUR"],
+      ["Name a country in East Africa.", "KEN TZA UGA RWA BDI ETH SOM ERI DJI SSD"],
+      ["Name a country in West Africa.", "NGA GHA SEN CIV MLI BFA NER GIN GNB SLE LBR TGO BEN GMB CPV MRT"],
+      ["Name a country in Southern Africa.", "ZAF NAM BWA ZWE MOZ LSO SWZ ZMB MWI AGO MDG"],
+      ["Name a country that borders India.", "PAK CHN NPL BTN BGD MMR"],
+      ["Name a country that has hosted the men's FIFA World Cup.", "URY ITA FRA BRA CHE SWE CHL GBR MEX DEU ARG ESP USA KOR JPN ZAF RUS QAT CAN"],
+      ["Name a member of BRICS.", "BRA RUS IND CHN ZAF EGY ETH IRN ARE IDN"],
+      ["Name a member of NATO.", "USA CAN GBR FRA DEU ITA ESP PRT NLD BEL LUX DNK NOR ISL TUR GRC POL CZE SVK HUN ROU BGR EST LVA LTU SVN HRV ALB MNE MKD FIN SWE"],
+      ["Name a country known to have nuclear weapons.", "USA RUS GBR FRA CHN IND PAK PRK ISR"],
+      ["Name a country that borders Austria.", "DEU CZE SVK HUN SVN ITA CHE LIE"],
+      ["Name a country that borders Turkey.", "GRC BGR GEO ARM AZE IRN IRQ SYR"],
+      ["Name a country that borders Saudi Arabia.", "JOR IRQ KWT QAT ARE OMN YEM"],
+      ["Name a country that borders Iran.", "IRQ TUR ARM AZE TKM AFG PAK"],
+      ["Name a country that borders Poland.", "DEU CZE SVK UKR BLR LTU RUS"],
+      ["Name a country in the Caucasus.", "GEO ARM AZE RUS"],
+      ["Name a country that borders Ukraine.", "RUS BLR POL SVK HUN ROU MDA"],
+      ["Name a country with a coastline on the North Sea.", "GBR NOR DNK DEU NLD BEL FRA"],
+      ["Name a country whose currency is the peso.", "MEX ARG CHL COL CUB DOM URY PHL"],
+      ["Name a country whose currency is a krona or krone.", "SWE NOR DNK ISL"],
+      ["Name a country where wild giraffes live.", "KEN TZA UGA ZAF NAM BWA ZWE ZMB ETH NER TCD SSD CAF COD AGO MOZ CMR MWI SWZ RWA"],
+      ["Name a country where wild tigers live.", "IND BGD NPL BTN RUS CHN MYS IDN THA MMR"],
+      ["Name a country where Lunar New Year is a public holiday.", "CHN TWN KOR PRK VNM SGP MYS IDN PHL BRN"],
     ],
     // ───────────── Tier 3 · Weaver (hard) ─────────────
     [
@@ -353,6 +398,48 @@
       ["Abuja is the capital of which country?", "NGA"],
       ["Pretoria is one of the capitals of which country?", "ZAF"],
       ["Buenos Aires is the capital of which country?", "ARG"],
+      ["Name a country bordering the Baltic Sea.", "SWE FIN RUS EST LVA LTU POL DEU DNK"],
+      ["Name a country bordering the Persian Gulf.", "IRN IRQ KWT SAU BHR QAT ARE OMN"],
+      ["Name a country bordering the South China Sea.", "CHN TWN PHL MYS BRN IDN SGP VNM THA KHM"],
+      ["Name a country bordering the Adriatic Sea.", "ITA SVN HRV BIH MNE ALB"],
+      ["Name a country with a coastline on the Bay of Bengal.", "IND BGD MMR LKA"],
+      ["Name a member of ASEAN.", "THA VNM LAO KHM MMR MYS SGP IDN PHL BRN TLS"],
+      ["Name a member of the Gulf Cooperation Council.", "SAU KWT BHR QAT ARE OMN"],
+      ["Name a member of OPEC.", "SAU IRQ IRN KWT ARE VEN NGA LBY DZA COG GAB GNQ"],
+      ["Name a country the Amazon rainforest covers part of.", "BRA PER COL VEN ECU BOL GUY SUR FRA"],
+      ["Name a country the Amazon River flows through.", "PER COL BRA"],
+      ["Name a country the Prime Meridian passes through.", "GBR FRA ESP DZA MLI BFA TGO GHA"],
+      ["Name a country that has hosted the Winter Olympics.", "FRA CHE USA DEU NOR ITA AUT JPN BIH CAN RUS KOR CHN"],
+      ["Name a country that has sent people to space on its own rockets.", "RUS USA CHN"],
+      ["Name a country that has played in a men's FIFA World Cup final.", "ARG BRA DEU ITA FRA NLD URY GBR ESP HRV HUN CZE SVK SWE"],
+      ["Name a country where Russian is an official language.", "RUS BLR KAZ KGZ"],
+      ["Name a country where Swahili is an official language.", "KEN TZA UGA RWA COD"],
+      ["Name a country where Dutch is an official language.", "NLD BEL SUR"],
+      ["Name a country where Italian is an official language.", "ITA CHE SMR VAT"],
+      ["Name a country where Chinese is an official language.", "CHN TWN SGP"],
+      ["Name a European country with a monarch as head of state.", "GBR NOR SWE DNK NLD BEL LUX ESP MCO LIE AND VAT"],
+      ["Name a country whose currency is called the dollar.", "USA CAN AUS NZL SGP JAM BHS BRB BLZ TTO GUY LBR NAM FJI SLB TWN BRN ATG DMA GRD KNA LCA VCT KIR TUV NRU ECU SLV PAN TLS MHL FSM PLW"],
+      ["Name a former Spanish colony in the Americas.", "MEX GTM HND SLV NIC CRI PAN CUB DOM COL VEN ECU PER BOL CHL ARG PRY URY"],
+      ["Name a former Portuguese colony.", "BRA AGO MOZ CPV GNB STP TLS"],
+      ["Name a country that was part of French Indochina.", "VNM LAO KHM"],
+      ["Name a country whose English name has exactly five letters.", "BEN CHL CHN EGY GAB GHA HTI IND ITA JPN KEN LBY MLT NRU NPL NER PLW QAT WSM ESP SDN SYR TON YEM"],
+      ["Name a country whose name begins and ends with the same letter.", "ALB DZA AND AGO ATG ARG ARM AUS AUT KNA SYC SLB VCT"],
+      ["Name a country that borders Czechia.", "DEU POL SVK AUT"],
+      ["Name a country that borders Greece.", "ALB MKD BGR TUR"],
+      ["Name a country that borders Thailand.", "MMR LAO KHM MYS"],
+      ["Name a country that borders Vietnam.", "CHN LAO KHM"],
+      ["Name a country that borders Pakistan.", "IND AFG IRN CHN"],
+      ["Name a country that borders Iraq.", "TUR SYR JOR SAU KWT IRN"],
+      ["Name a country that borders Israel.", "LBN SYR JOR EGY PSE"],
+      ["Name a country that borders Egypt.", "LBY SDN ISR PSE"],
+      ["Name a country that borders South Africa.", "NAM BWA ZWE MOZ SWZ LSO"],
+      ["Name a country that borders Chile.", "PER BOL ARG"],
+      ["Name a country that borders Finland.", "SWE NOR RUS"],
+      ["Name a country that borders Hungary.", "AUT SVK UKR ROU SRB HRV SVN"],
+      ["Name a country that borders Peru.", "ECU COL BRA BOL CHL"],
+      ["Name a country that borders Afghanistan.", "IRN TKM UZB TJK CHN PAK"],
+      ["Name a country that borders Ethiopia.", "ERI DJI SOM KEN SSD SDN"],
+      ["Name a country that borders Nigeria.", "BEN NER TCD CMR"],
     ],
     // ───────────── Tier 4 · Orb Weaver (very hard) ─────────────
     [
@@ -484,6 +571,69 @@
       ["Naypyidaw is the capital of which country?", "MMR"],
       ["Dodoma is the capital of which country?", "TZA"],
       ["Sucre is the constitutional capital of which country?", "BOL"],
+      ["Name a country the Tropic of Cancer passes through.", "MEX BHS MRT MLI DZA NER LBY EGY SAU ARE OMN IND BGD MMR CHN TWN"],
+      ["Name a country the Tropic of Capricorn passes through.", "CHL ARG PRY BRA NAM BWA ZAF MOZ MDG AUS"],
+      ["Name a country the Arctic Circle passes through.", "NOR SWE FIN RUS USA CAN DNK ISL"],
+      ["Name a country with a coastline on the Gulf of Guinea.", "LBR CIV GHA TGO BEN NGA CMR GNQ GAB STP"],
+      ["Name a country with a coastline on the Arabian Sea.", "IND PAK IRN OMN YEM SOM MDV"],
+      ["Name a country with a coastline on the Sea of Japan.", "JPN RUS PRK KOR"],
+      ["Name a country with a coastline on the Gulf of Aden.", "YEM SOM DJI"],
+      ["Name a country on the shores of Lake Constance.", "DEU AUT CHE"],
+      ["Name a country whose capital stands on the Danube.", "AUT SVK HUN SRB"],
+      ["Name a country whose capital stands on the Nile.", "EGY SDN SSD"],
+      ["Name a country in the Sahel.", "SEN MRT MLI BFA NER NGA TCD SDN ERI CMR"],
+      ["Name a country, other than the USA, that uses the US dollar as its official currency.", "ECU SLV PAN TLS MHL FSM PLW"],
+      ["Name a country whose currency is called the franc.", "CHE LIE BEN BFA CIV GNB MLI NER SEN TGO CMR CAF TCD COG GNQ GAB GIN RWA BDI COM DJI COD"],
+      ["Name a country whose currency is called the dinar (or denar).", "DZA BHR IRQ JOR KWT LBY SRB TUN MKD"],
+      ["Name a country whose currency is called the rupee.", "IND PAK NPL LKA MUS SYC"],
+      ["Name a country whose currency is called the shilling.", "KEN UGA TZA SOM"],
+      ["Name a country whose currency is called the riyal or rial.", "SAU QAT OMN YEM IRN"],
+      ["Name an Asian country with a monarch as head of state.", "JPN THA KHM BTN MYS BRN SAU JOR KWT QAT BHR ARE OMN"],
+      ["Name an African country ruled by a king.", "MAR LSO SWZ"],
+      ["Name a country whose capital shares the country's name, like Mexico City.", "DJI GTM KWT LUX MEX MCO PAN SMR SGP VAT STP AND"],
+      ["Name a country that was once a Belgian colony.", "COD RWA BDI"],
+      ["Name a country that was once part of Austria-Hungary.", "AUT HUN CZE SVK SVN HRV BIH POL UKR ROU SRB MNE ITA"],
+      ["Name a country that was once part of Gran Colombia.", "COL VEN ECU PAN"],
+      ["Name a country where Malay (or Indonesian) is an official language.", "MYS BRN SGP IDN"],
+      ["Name a country where Persian (Farsi, Dari or Tajik) is an official language.", "IRN AFG TJK"],
+      ["Name a country where wild jaguars live.", "MEX GTM BLZ HND NIC CRI PAN COL VEN GUY SUR ECU PER BOL BRA PRY ARG USA"],
+      ["Name a country where wild snow leopards live.", "AFG BTN CHN IND KAZ KGZ MNG NPL PAK RUS TJK UZB"],
+      ["Name an African country that has reached a men's World Cup quarter-final.", "CMR SEN GHA MAR"],
+      ["Name a country where Diwali is a public holiday.", "IND NPL LKA MYS SGP MUS FJI GUY SUR TTO"],
+      ["Name a country that borders Bolivia.", "BRA PRY ARG CHL PER"],
+      ["Name a country that borders Sudan.", "EGY LBY TCD CAF SSD ETH ERI"],
+      ["Name a country that borders Kazakhstan.", "RUS CHN KGZ UZB TKM"],
+      ["Name a country that borders Myanmar.", "BGD IND CHN LAO THA"],
+      ["Name a country that borders Tanzania.", "KEN UGA RWA BDI COD ZMB MWI MOZ"],
+      ["Name a country that borders Zambia.", "COD TZA MWI MOZ ZWE BWA NAM AGO"],
+      ["Name a country that borders Venezuela.", "COL BRA GUY"],
+      ["Name a country that borders Colombia.", "PAN VEN BRA PER ECU"],
+      ["Name a country that borders Guatemala.", "MEX BLZ HND SLV"],
+      ["Name a country that borders Algeria.", "MAR TUN LBY NER MLI MRT"],
+      ["Name a country that borders Libya.", "EGY SDN TCD NER DZA TUN"],
+      ["Name a country that borders Kenya.", "ETH SOM SSD UGA TZA"],
+      ["Name a country that borders Uganda.", "KEN SSD COD RWA TZA"],
+      ["Name a country that borders Romania.", "UKR MDA BGR SRB HUN"],
+      ["Name a country that borders Belarus.", "RUS UKR POL LTU LVA"],
+      ["Name a country that borders Croatia.", "SVN HUN SRB BIH MNE"],
+      ["Name a country that borders Serbia.", "HUN ROU BGR MKD XKX MNE BIH HRV"],
+      ["Name a country that borders Syria.", "TUR IRQ JOR ISR LBN"],
+      ["Name a country that borders Ghana.", "CIV BFA TGO"],
+      ["Name a country that borders Somalia.", "ETH KEN DJI"],
+      ["Name a country that borders Paraguay.", "ARG BRA BOL"],
+      ["Name a country that borders Georgia (the country).", "RUS TUR ARM AZE"],
+      ["Name a country that borders Cambodia.", "THA LAO VNM"],
+      ["Name a country that borders Malaysia.", "THA IDN BRN"],
+      ["Name a country that borders Bulgaria.", "ROU SRB MKD GRC TUR"],
+      ["Name a country that borders Slovakia.", "CZE POL UKR HUN AUT"],
+      ["Name a country that borders Slovenia.", "ITA AUT HUN HRV"],
+      ["Name a country that borders Albania.", "MNE XKX MKD GRC"],
+      ["Name a country that borders Lithuania.", "LVA BLR POL RUS"],
+      ["Name a country that borders Latvia.", "EST LTU BLR RUS"],
+      ["Name a country that borders Luxembourg.", "BEL FRA DEU"],
+      ["Name a country that borders Jordan.", "SYR IRQ SAU ISR PSE"],
+      ["Name a country that borders Oman.", "SAU ARE YEM"],
+      ["Name a country that borders North Korea.", "CHN RUS KOR"],
     ],
     // ───────────── Tier 5 · Grand Weaver (expert) ─────────────
     [
@@ -587,12 +737,65 @@
       ["Mbabane is a capital of which country?", "SWZ"],
       ["Maseru is the capital of which country?", "LSO"],
       ["Asmara is the capital of which country?", "ERI"],
+      ["Name a country with a coastline on the Gulf of Thailand.", "THA KHM VNM MYS"],
+      ["Name a country with a coastline on the Andaman Sea.", "MMR THA IDN MYS IND"],
+      ["Name a country with a coastline on the Yellow Sea.", "CHN PRK KOR"],
+      ["Name a country with a coastline on the Mozambique Channel.", "MOZ MDG COM"],
+      ["Name a country with a coastline on the Ionian Sea.", "ITA GRC ALB"],
+      ["Name a country the Brahmaputra flows through.", "CHN IND BGD"],
+      ["Name a country the Salween flows through.", "CHN MMR THA"],
+      ["Name a country the Syr Darya flows through.", "KGZ UZB TJK KAZ"],
+      ["Name a country the Amu Darya flows through or borders.", "AFG TJK UZB TKM"],
+      ["Name a country the Sava River flows through.", "SVN HRV BIH SRB"],
+      ["Name a country the Moselle flows through or borders.", "FRA LUX DEU"],
+      ["Name a country the Meuse flows through.", "FRA BEL NLD"],
+      ["Name a country the Uruguay River flows through or borders.", "BRA ARG URY"],
+      ["Name a country the Gambia River flows through.", "GIN SEN GMB"],
+      ["Name a country the Ubangi River borders.", "CAF COD COG"],
+      ["Name a country whose flag shows a double-headed eagle.", "ALB SRB MNE"],
+      ["Name a country that splits its capital functions between two or more cities.", "ZAF BOL NLD MYS BEN CIV SWZ LKA TZA"],
+      ["Name a country that was part of the Federation of Rhodesia and Nyasaland.", "ZWE ZMB MWI"],
+      ["Name a country that was part of the Federal Republic of Central America.", "GTM HND SLV NIC CRI"],
+      ["Name a country where Tamil is an official language.", "IND LKA SGP"],
+      ["Name a country where Quechua is an official language.", "PER BOL ECU"],
+      ["Name a country that borders Mali.", "DZA NER BFA CIV GIN SEN MRT"],
+      ["Name a country that borders Chad.", "LBY SDN CAF CMR NGA NER"],
+      ["Name a country that borders Mozambique.", "TZA MWI ZMB ZWE ZAF SWZ"],
+      ["Name a country that borders Laos.", "CHN MMR THA KHM VNM"],
+      ["Name a country that borders Uzbekistan.", "KAZ KGZ TJK AFG TKM"],
+      ["Name a country that borders Cameroon.", "NGA TCD CAF COG GAB GNQ"],
+      ["Name a country that borders Niger.", "DZA LBY TCD NGA BEN BFA MLI"],
+      ["Name a country that borders Angola.", "NAM ZMB COD COG"],
+      ["Name a country that borders Senegal.", "MRT MLI GIN GNB GMB"],
+      ["Name a country that borders Rwanda.", "UGA TZA BDI COD"],
+      ["Name a country that borders Zimbabwe.", "ZAF BWA ZMB MOZ"],
+      ["Name a country that borders Botswana.", "ZAF NAM ZMB ZWE"],
+      ["Name a country that borders Honduras.", "GTM SLV NIC"],
+      ["Name a country that borders Armenia.", "GEO AZE IRN TUR"],
+      ["Name a country that borders Azerbaijan.", "RUS GEO ARM IRN TUR"],
+      ["Name a country that borders Kyrgyzstan.", "KAZ UZB TJK CHN"],
+      ["Name a country that borders Tajikistan.", "UZB KGZ CHN AFG"],
+      ["Name a country that borders Turkmenistan.", "KAZ UZB AFG IRN"],
+      ["Name a country that borders North Macedonia.", "SRB XKX ALB GRC BGR"],
+      ["Name a country that borders Montenegro.", "HRV BIH SRB XKX ALB"],
+      ["Name a country that borders Bosnia and Herzegovina.", "HRV SRB MNE"],
+      ["Name a country that borders Eritrea.", "SDN ETH DJI"],
+      ["Name a country that borders Djibouti.", "ERI ETH SOM"],
+      ["Name a country that borders Gabon.", "GNQ CMR COG"],
+      ["Name a country that borders Malawi.", "TZA MOZ ZMB"],
+      ["Name a country that borders Burundi.", "RWA TZA COD"],
+      ["Name a country that borders Namibia.", "AGO ZMB BWA ZAF"],
+      ["Name a country that borders Guyana.", "VEN BRA SUR"],
+      ["Name a country that borders Suriname (overseas territories count!).", "GUY BRA FRA"],
     ],
   ];
 
   const TIER_NAMES = ["Hatchling", "Spiderling", "Spinner", "Weaver", "Orb Weaver", "Grand Weaver"];
-  // How many questions from each tier appear (in order) in a daily puzzle.
-  const TIER_COUNTS = [2, 4, 6, 7, 7, 10];
+  // How many questions from each tier appear (in order) in a daily puzzle: 30 in all.
+  const TIER_COUNTS = [3, 5, 5, 6, 6, 5];
+  // How many of those must be open-ended (3+ accepted countries), so the length of the web matters.
+  const OPEN_COUNTS = [3, 4, 4, 5, 5, 4];
+  const OPEN_MIN = 3;
   const LAUNCH = "2026-12-20"; // Puzzle #1
 
   function hashStr(s) {
@@ -637,18 +840,27 @@
   }
 
   // Deterministic daily puzzle: same date => same questions for every player.
+  // Per tier: walk the shuffled pool, taking OPEN_COUNTS[t] open-ended questions and the rest
+  // single/two-answer ones; if either kind runs short, fill up with whatever is left.
+  // Must stay in sync with daily_puzzle() in server.py.
   function dailyPuzzle(date) {
     const rnd = mulberry32(hashStr("geo-weaver:" + date));
     const out = [];
     TIERS.forEach((pool, t) => {
-      shuffle(pool, rnd).slice(0, TIER_COUNTS[t]).forEach(([q, a]) => {
-        out.push({ q, answers: expand(a), tier: t });
+      const items = shuffle(pool, rnd).map(([q, a]) => ({ q, answers: expand(a), tier: t }));
+      const want = TIER_COUNTS[t];
+      let open = OPEN_COUNTS[t], closed = want - open;
+      const picked = new Set();
+      items.forEach((it, i) => {
+        if (it.answers.length >= OPEN_MIN ? open > 0 && open-- : closed > 0 && closed--) picked.add(i);
       });
+      items.forEach((it, i) => { if (picked.size < want) picked.add(i); });
+      items.forEach((it, i) => { if (picked.has(i)) out.push(it); });
     });
     return out;
   }
 
-  const api = { TIERS, GROUPS, expand, TIER_NAMES, TIER_COUNTS, LAUNCH, dailyPuzzle, puzzleNumber, isValidDate };
+  const api = { TIERS, GROUPS, expand, TIER_NAMES, TIER_COUNTS, OPEN_COUNTS, LAUNCH, dailyPuzzle, puzzleNumber, isValidDate };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GW_QUESTIONS = api;
 })(typeof window !== "undefined" ? window : globalThis);
